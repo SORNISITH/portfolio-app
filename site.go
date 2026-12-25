@@ -8,6 +8,7 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	appkit "github.com/SORNISITH/app-kit"
 	"html/template"
 	"log/slog"
 	"net/http"
@@ -58,18 +59,18 @@ type Project struct {
 
 // openSite [Private]: creates the table and mounts the pages.
 func (a *app) openSite(ctx context.Context) error {
-	a.projects = dbtable.Table[Project]{DB: a.db.DB, Dialect: string(a.db.Dialect), Name: "projects"}
+	a.projects = dbtable.Table[Project]{DB: a.DB.DB, Dialect: string(a.DB.Dialect), Name: "projects"}
 	if err := a.projects.Sync(ctx); err != nil {
 		return err
 	}
 	a.contact = contactapi.New(contactapi.Config{
-		Router: a.router, DB: a.db.DB, Dialect: string(a.db.Dialect),
+		Router: a.Router, DB: a.DB.DB, Dialect: string(a.DB.Dialect),
 		OnMessage: func(ctx context.Context, m contactapi.Message) {
-			to := envOr("CONTACT_EMAIL", "")
+			to := appkit.EnvOr("CONTACT_EMAIL", "")
 			if to == "" {
 				return
 			}
-			if err := a.jobs.Add(ctx, "message", mailapi.Message{To: to, Subject: "Message from " + m.Name, Text: strings.Join([]string{m.Text, "", m.Name, m.Email, m.Phone}, "\n")}); err != nil {
+			if err := a.Jobs.Add(ctx, "message", mailapi.Message{To: to, Subject: "Message from " + m.Name, Text: strings.Join([]string{m.Text, "", m.Name, m.Email, m.Phone}, "\n")}); err != nil {
 				slog.Error("contact email", "error", err)
 			}
 		},
@@ -77,20 +78,20 @@ func (a *app) openSite(ctx context.Context) error {
 	if err := a.contact.Init(); err != nil {
 		return err
 	}
-	a.jobs.Handle("message", a.mailJob)
-	a.router.GET("/", a.home)
-	a.router.GET("/work/:slug", a.work)
-	a.router.GET("/sitemap.xml", a.sitemap)
-	a.router.GET("/robots.txt", func(c *gin.Context) {
-		c.String(http.StatusOK, "User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n", a.url)
+	a.Jobs.Handle("message", a.mailJob)
+	a.Router.GET("/", a.home)
+	a.Router.GET("/work/:slug", a.work)
+	a.Router.GET("/sitemap.xml", a.sitemap)
+	a.Router.GET("/robots.txt", func(c *gin.Context) {
+		c.String(http.StatusOK, "User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n", a.URL)
 	})
 	for _, name := range []string{"site.css", "edit.js", "contact.js"} {
-		a.router.GET("/web/"+name, func(c *gin.Context) {
+		a.Router.GET("/web/"+name, func(c *gin.Context) {
 			c.Header("Cache-Control", "no-cache")
 			c.FileFromFS("web/"+name, http.FS(webFS))
 		})
 	}
-	admin := a.router.Group("/admin", a.auth.RequireAuth(), a.perms.Require("site", "manage"))
+	admin := a.Router.Group("/admin", a.Auth.RequireAuth(), a.Perms.Require("site", "manage"))
 	admin.GET("/work", a.adminWork)
 	admin.GET("/work/:id", a.editWork)
 	admin.POST("/work/:id", a.saveWork)
@@ -191,10 +192,10 @@ func html(text string) (template.HTML, error) {
 
 // show [Private]: writes a page with the values that every page needs.
 func (a *app) show(c *gin.Context, status int, name string, view gin.H) {
-	user, ok := a.auth.CurrentUser(c)
-	view["Site"], view["About"], view["URL"] = a.name, envOr("SITE_ABOUT", ""), a.url
-	view["Lang"], view["Theme"], view["CSS"] = envOr("SITE_LANG", "en"), envOr("SITE_THEME", "auto"), template.CSS(envOr("SITE_CSS", ""))
-	view["Owner"] = ok && a.perms.Can(user.ID, "site", "manage")
+	user, ok := a.Auth.CurrentUser(c)
+	view["Site"], view["About"], view["URL"] = a.Name, appkit.EnvOr("SITE_ABOUT", ""), a.URL
+	view["Lang"], view["Theme"], view["CSS"] = appkit.EnvOr("SITE_LANG", "en"), appkit.EnvOr("SITE_THEME", "auto"), template.CSS(appkit.EnvOr("SITE_CSS", ""))
+	view["Owner"] = ok && a.Perms.Can(user.ID, "site", "manage")
 	var page bytes.Buffer
 	if err := pages.ExecuteTemplate(&page, name, view); err != nil {
 		a.fail(c, err)
@@ -231,7 +232,7 @@ func (a *app) home(c *gin.Context) {
 		a.fail(c, err)
 		return
 	}
-	a.show(c, http.StatusOK, "home.html", gin.H{"Title": a.name, "Projects": all, "Text": text})
+	a.show(c, http.StatusOK, "home.html", gin.H{"Title": a.Name, "Projects": all, "Text": text})
 }
 
 // work [Route]: GET /work/:slug
@@ -239,7 +240,7 @@ func (a *app) work(c *gin.Context) {
 	p, err := a.project(c.Request.Context(), "slug", c.Param("slug"))
 	if err == nil && !p.Public {
 		// Only the owner sees a hidden project.
-		if user, ok := a.auth.CurrentUser(c); !ok || !a.perms.Can(user.ID, "site", "manage") {
+		if user, ok := a.Auth.CurrentUser(c); !ok || !a.Perms.Can(user.ID, "site", "manage") {
 			err = errProject
 		}
 	}
@@ -268,9 +269,9 @@ func (a *app) sitemap(c *gin.Context) {
 	body := struct {
 		XMLName xml.Name `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 urlset"`
 		Links   []link   `xml:"url"`
-	}{Links: []link{{a.url + "/"}}}
+	}{Links: []link{{a.URL + "/"}}}
 	for _, p := range all {
-		body.Links = append(body.Links, link{a.url + "/work/" + url.PathEscape(p.Slug)})
+		body.Links = append(body.Links, link{a.URL + "/work/" + url.PathEscape(p.Slug)})
 	}
 	text, err := xml.Marshal(body)
 	if err != nil {
@@ -366,8 +367,8 @@ func (a *app) checkMessage(c *gin.Context) {
 	c.Redirect(http.StatusSeeOther, "/admin/messages")
 }
 
-// seed [Private]: adds example projects to an empty site.
-func (a *app) seed(ctx context.Context) error {
+// Seed [Public]: adds example projects to an empty site.
+func (a *app) Seed(ctx context.Context) error {
 	if all, err := a.list(ctx, true); err != nil || len(all) > 0 {
 		fmt.Println("the site has projects already, nothing added")
 		return err

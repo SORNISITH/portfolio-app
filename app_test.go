@@ -29,7 +29,7 @@ func (v *visitor) do(t *testing.T, method, path, kind string, body io.Reader, st
 		r.AddCookie(c)
 	}
 	w := httptest.NewRecorder()
-	v.a.router.ServeHTTP(w, r)
+	v.a.Router.ServeHTTP(w, r)
 	for _, c := range w.Result().Cookies() {
 		v.cookies[c.Name] = c
 	}
@@ -70,13 +70,13 @@ func TestSiteStory(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { a.close(t.Context()) })
+	t.Cleanup(func() { a.Close(t.Context()) })
 	for range 2 {
-		if err := a.seed(t.Context()); err != nil {
+		if err := a.Seed(t.Context()); err != nil {
 			t.Fatal(err)
 		}
 	}
-	user, err := a.auth.AdminCreateUser(t.Context(), "ann@example.com", "ann", "password1")
+	user, err := a.Auth.AdminCreateUser(t.Context(), "ann@example.com", "ann", "password1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func TestSiteStory(t *testing.T) {
 	for _, path := range []string{"/web/site.css", "/web/contact.js", "/web/edit.js", "/robots.txt", "/healthz"} {
 		guest.get(t, path, 200)
 	}
-	if err := a.auth.AdminDeleteUser(t.Context(), user.ID); err != nil {
+	if err := a.Auth.AdminDeleteUser(t.Context(), user.ID); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -28,6 +28,8 @@ make seed # in a second terminal: example projects
 | `S3_*` | MinIO, Amazon S3 or Cloudflare R2; empty `S3_ENDPOINT` = folder in `DATA_DIR` | made by `make setup` |
 | `SMTP_*` | email server | log only; required online |
 | `ALERT_EMAIL` | gets app errors | off |
+| `PHONE_LOGIN` / `HUMAN_CHECK` | `true` = login by phone number, free with `TELEGRAM_BOT_TOKEN` / task for the browser before sign-up | off / on when online |
+| `WHATSAPP_*` `TELEGRAM_GATEWAY_TOKEN` | paid codes for the phone login | off |
 | `DOMAIN` | your domain | required online |
 
 ## Custom
@@ -65,9 +67,9 @@ make seed # in a second terminal: example projects
 
 ## Limits
 
-- Until the template has a release: the modules in the `replace` lines of `go.mod` must be next to this folder.
-- `make backup` and the daily backup save the database, not the images.
-- Deleting a project does not delete its images.
+- Without the other modules next to this folder: `sed -i '/=> \.\.\//d' go.mod && go mod tidy`, then Go downloads the released versions.
+- `make backup` saves the database. The daily backup also saves the images, the newest 7 days stay.
+- Images that no project uses are deleted after 30 days.
 - Messages are deleted after a year.
 - Other people can also make an account, it has no rights on the site.
 - One server.

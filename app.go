@@ -50,7 +50,7 @@ func (a *app) connect(ctx context.Context) error {
 			a.Perms.Require("site", "manage")(c)
 		}
 	})
-	a.files = fileapi.New(fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true})
+	a.files = fileapi.New(fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true, Pages: webFS, Keep: appkit.EnvOr("SITE_CSS", "")})
 	if err := a.files.Init(); err != nil {
 		return err
 	}

@@ -31,11 +31,11 @@ replace github.com/SORNISITH/job-api => ../job-api
 replace github.com/SORNISITH/mail-api => ../mail-api
 
 require (
-	github.com/SORNISITH/app-kit v0.1.0
-	github.com/SORNISITH/auth-api v0.4.1
+	github.com/SORNISITH/app-kit v0.2.0
+	github.com/SORNISITH/auth-api v0.5.0
 	github.com/SORNISITH/contact-api v0.1.0
 	github.com/SORNISITH/db-table v0.2.0
-	github.com/SORNISITH/file-api v0.4.0
+	github.com/SORNISITH/file-api v0.5.0
 	github.com/SORNISITH/mail-api v0.3.0
 	github.com/gin-gonic/gin v1.12.0
 	github.com/yuin/goldmark v1.8.8

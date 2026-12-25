@@ -1,0 +1,10 @@
+{{template "top" .}}
+<h1>Messages</h1>
+{{range .Messages}}<form class="check{{if .Done}} done{{end}}" method="post" action="/admin/messages/{{.ID}}">
+<b>{{.Name}}</b> <span class="year">{{date .CreatedAt}}</span>
+<p>{{.Text}}</p>
+<p>{{if .Email}}<a href="mailto:{{.Email}}">{{.Email}}</a>{{end}} {{if .Phone}}<a href="tel:{{.Phone}}">{{.Phone}}</a>{{end}}</p>
+<p class="row"><button name="do" value="{{if .Done}}open{{else}}done{{end}}">{{if .Done}}Open again{{else}}Mark as answered{{end}}</button> <button class="bad" name="do" value="delete">Delete</button></p>
+</form>{{else}}<p>No messages.</p>{{end}}
+{{if .More}}<p><a href="?page={{.Next}}">Older messages</a></p>{{end}}
+{{template "end" .}}

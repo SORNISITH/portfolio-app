@@ -1,0 +1,22 @@
+{{template "top" .}}
+<h1 class="about">{{or .About .Site}}</h1>
+<section id="work" aria-label="Work">
+{{range .Projects}}<a class="work{{if not .Image}} plain{{end}}" href="/work/{{.Slug}}">
+{{if .Image}}<img src="{{small .Image}}" srcset="{{small .Image}} 800w, {{big .Image}} 1600w" sizes="(min-width: 50rem) 50vw, 100vw" alt="" loading="lazy">{{end}}
+<h2>{{.Title}}</h2><p>{{.Summary}}</p>{{if .Year}}<p class="year">{{.Year}}</p>{{end}}
+</a>{{else}}<p>The first project comes soon.</p>{{end}}
+</section>
+<section class="text">{{.Text}}</section>
+<section id="contact">
+<h2>Write to me</h2>
+<form>
+<label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label>Message <textarea name="text" maxlength="5000" required></textarea></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn">Send message</button>
+<p role="status"></p>
+</form>
+</section>
+<script src="/web/contact.js" defer></script>
+{{template "end" .}}

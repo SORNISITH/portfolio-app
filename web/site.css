@@ -1,0 +1,27 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191b);--ink:light-dark(#1d2224,#e8ebec);--muted:light-dark(#5c676b,#9ba7ab);--line:light-dark(#d5dcde,#343c3f);--soft:light-dark(#e9efee,#22292b);--primary:light-dark(#0b5d4b,#7fd1bb);--on:light-dark(#fff,#0c1f1a);--bad:light-dark(#b3261e,#ff8a80)}
+[data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 system-ui,"Noto Sans Khmer",sans-serif}
+a{color:var(--primary);text-underline-offset:.15em}:focus-visible{outline:.15rem solid var(--primary);outline-offset:.2rem}main:focus{outline:none}
+.skip{position:absolute;left:-99rem}.skip:focus{left:.5rem;top:.5rem;background:var(--bg);padding:.5rem}
+header,main{max-width:76rem;margin:auto;padding:1.25rem clamp(1.1rem,4vw,3rem)}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline}.name{font-weight:750;color:inherit;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.4rem;align-items:baseline}nav a{color:inherit}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.02em;font-weight:750;margin:2rem 0 1rem;text-wrap:balance;overflow-wrap:anywhere}
+.about{font-size:clamp(2.3rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:-.035em;max-width:15ch;margin:clamp(2.5rem,9vw,7rem) 0 clamp(2.5rem,7vw,5.5rem)}
+h2{font-size:1.45rem;line-height:1.25;margin:2.2rem 0 .5rem}
+#work{display:grid;gap:clamp(2rem,5vw,4rem) clamp(1rem,2.5vw,2rem)}
+.work{color:inherit;text-decoration:none;display:block}.work h2{margin:.9rem 0 .1rem}.work p{margin:0;color:var(--muted)}.work:hover h2{text-decoration:underline;text-underline-offset:.15em}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.plain{background:var(--soft);padding:clamp(1.2rem,3vw,2.2rem);display:flex;flex-direction:column;justify-content:flex-end;min-height:15rem}.plain h2{font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+.year{color:var(--muted);font-size:1rem}.year a{margin-left:1rem}
+@media(min-width:50rem){#work{grid-template-columns:1fr 1fr}.work:first-child{grid-column:1/-1}.work:first-child img{aspect-ratio:2/1}#contact{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem}}
+.text{max-width:42rem;overflow-wrap:anywhere}section.text{margin:clamp(3rem,8vw,6rem) 0;font-size:1.3rem}.text img{max-width:100%;height:auto}.lead{font-size:1.35rem;max-width:36rem;margin:0}.cover{width:100%;margin:1.5rem 0}
+#contact{border-top:1px solid var(--line);padding-top:1rem;margin-bottom:3rem}#contact h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:1rem 0}
+.next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin:3rem 0;padding-top:1.5rem}
+input,textarea,button,.btn{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--muted);border-radius:.25rem;padding:.6rem .8rem}input,textarea{width:100%}textarea{min-height:9rem}#edit textarea{min-height:20rem;font-family:ui-monospace,monospace;font-size:1rem}
+button,.btn{cursor:pointer;font-weight:650;display:inline-block;text-decoration:none;padding:.6rem 1.2rem}.btn{background:var(--primary);color:var(--on);border-color:var(--primary)}.link{border:0;padding:0;background:none;text-decoration:underline;font-weight:400}.bad,.error{color:var(--bad)}
+label{display:block;margin:1rem 0;font-size:1rem}label input,label textarea{display:block;margin-top:.25rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-items:end}.row{display:flex;gap:.75rem}[name=website]{position:absolute;left:-99rem;width:1px}
+#edit,#delete,.check{max-width:46rem}.check{border-top:1px solid var(--line);padding:1.25rem 0}.check p{margin:.4rem 0;white-space:pre-line;overflow-wrap:anywhere}.done>p:first-of-type{color:var(--muted)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}pre{background:var(--soft);padding:1rem;overflow-x:auto;font-size:.95rem}
+@media(max-width:36rem){body{font-size:1.05rem}.pair{grid-template-columns:1fr}}

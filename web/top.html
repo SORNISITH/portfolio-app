@@ -1,0 +1,18 @@
+{{define "top"}}<!doctype html>
+<html lang="{{.Lang}}" data-theme="{{.Theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}{{if ne .Title .Site}}, {{.Site}}{{end}}</title>
+{{with .Project}}<meta name="description" content="{{.Summary}}"><meta property="og:title" content="{{.Title}}">{{if .Image}}<meta property="og:image" content="{{if eq (slice .Image 0 1) "/"}}{{$.URL}}{{end}}{{big .Image}}">{{end}}{{else}}<meta name="description" content="{{.About}}"><meta property="og:title" content="{{.Site}}">{{end}}
+<link rel="stylesheet" href="/web/site.css">
+{{if .CSS}}<style>{{.CSS}}</style>{{end}}
+</head>
+<body>
+<a class="skip" href="#main">Go to the content</a>
+<header><a class="name" href="/">{{.Site}}</a>
+<nav>{{if .Owner}}<a href="/admin/work">Projects</a><a href="/admin/messages">Messages</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/#work">Work</a><a href="/#contact">Contact</a>{{end}}</nav></header>
+<main id="main" tabindex="-1">{{end}}
+{{define "end"}}</main>
+</body>
+</html>{{end}}

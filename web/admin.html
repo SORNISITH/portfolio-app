@@ -1,0 +1,7 @@
+{{template "top" .}}
+<h1>Projects</h1>
+<p><a class="btn" href="/admin/work/new">New project</a></p>
+<table><thead><tr><th>Order</th><th>Title</th><th>Visible</th></tr></thead><tbody>
+{{range .Projects}}<tr><td>{{.Place}}</td><td><a href="/admin/work/{{.ID}}">{{.Title}}</a></td><td>{{if .Public}}Yes{{else}}<b>Hidden</b>{{end}}</td></tr>{{else}}<tr><td colspan="3">No projects yet.</td></tr>{{end}}
+</tbody></table>
+{{template "end" .}}

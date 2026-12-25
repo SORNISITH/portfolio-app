@@ -1,0 +1,10 @@
+{{template "top" .}}
+<article>
+{{with .Project}}<h1>{{.Title}}</h1>
+<p class="lead">{{.Summary}}</p>
+<p class="year">{{.Year}}{{if not .Public}} <b>Hidden, only you see it</b>{{end}}{{if .Link}} <a href="{{.Link}}" rel="noopener">See it live</a>{{end}}{{if $.Owner}} <a href="/admin/work/{{.ID}}">Edit</a>{{end}}</p>
+{{if .Image}}<img class="cover" src="{{big .Image}}" alt="">{{end}}{{end}}
+<div class="text">{{.Text}}</div>
+</article>
+<p class="next"><a href="/#work">All projects</a><a class="btn" href="/#contact">Write to me</a></p>
+{{template "end" .}}

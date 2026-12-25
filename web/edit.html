@@ -1,0 +1,21 @@
+{{template "top" .}}
+<h1>{{.Title}}</h1>
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+{{with .Project}}<form method="post" action="/admin/work/{{$.ID}}" id="edit">
+<label>Title <input name="title" value="{{.Title}}" maxlength="200" required></label>
+<label>One sentence about it <input name="summary" value="{{.Summary}}" maxlength="500"></label>
+<div class="pair"><label>Year <input name="year" value="{{.Year}}" maxlength="20"></label>
+<label>Order, 1 is first <input type="number" name="place" value="{{.Place}}"></label></div>
+<label>Upload the main image <input type="file" id="cover" accept="image/*"></label>
+<label>Main image <input name="image" value="{{.Image}}" maxlength="1000"></label>
+<label>Text in Markdown <textarea name="body">{{.Body}}</textarea></label>
+<label>Add an image to the text <input type="file" id="add" accept="image/*"></label>
+<div class="pair"><label>Link to the finished work <input type="url" name="link" value="{{.Link}}" maxlength="500"></label>
+<label>Address, made from the title when empty <input name="slug" value="{{.Slug}}" maxlength="100"></label></div>
+<p id="state" role="status"></p>
+<p class="row"><button name="public" value="yes" class="btn">{{if .Public}}Save{{else}}Publish{{end}}</button>
+<button name="public" value="no">{{if .Public}}Hide{{else}}Save hidden{{end}}</button></p>
+</form>
+{{if .ID}}<form method="post" action="/admin/work/{{.ID}}/delete" id="delete"><button class="bad">Delete this project</button></form>{{end}}{{end}}
+<script src="/web/edit.js" defer></script>
+{{template "end" .}}

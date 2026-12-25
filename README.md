@@ -72,3 +72,12 @@ make seed # in a second terminal: example projects
 - Other people can also make an account, it has no rights on the site.
 - One server.
 - MinIO has the license AGPL-3.0; it runs as its own program and is not changed.
+
+## License
+
+| Use | Allowed |
+| --- | --- |
+| Learning, testing, private projects, schools, charities | yes: [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Selling it, or using it for a business | only with a paid license: open an issue at <https://github.com/SORNISITH/portfolio-app/issues> |
+
+- The modules from `github.com/SORNISITH` in `go.mod` keep their own license.

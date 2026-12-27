@@ -33,7 +33,7 @@ func newApp() (*app, error) {
 	a := &app{}
 	var err error
 	if a.Kit, err = appkit.New(appkit.Config{
-		Name: "My name", Welcome: "/admin/work", OnDelete: a.deleteUserData, Settings: settingsFile,
+		Name: "My name", Welcome: "/admin/work", OnDelete: a.deleteUserData, Settings: settingsFile, Monitor: true,
 	}); err != nil {
 		return nil, err
 	}

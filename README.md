@@ -71,6 +71,7 @@ make seed # in a second terminal: example projects
 | `POST` | `/api/contact` | saves a message |
 | `GET` `POST` | `/admin/work` `/admin/work/:id` | change projects, owner only |
 | `GET` `POST` | `/admin/messages` | inbox, owner only |
+| `GET` | `/admin/monitor` | errors and slow pages, owner only |
 | `GET` | `/sitemap.xml` `/robots.txt` | search engines |
 | `GET` | `/healthz` | `200`, or `503` when the database is down |
 

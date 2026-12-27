@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"crypto/rand"
 	"embed"
 	"encoding/xml"
 	"errors"
@@ -129,8 +128,8 @@ func (a *app) save(ctx context.Context, p Project) (Project, error) {
 		text *string
 		most int
 	}{{"title", &p.Title, 200}, {"year", &p.Year, 20}, {"summary", &p.Summary, 500}, {"text", &p.Body, 100_000}, {"image", &p.Image, 1000}, {"link", &p.Link, 500}} {
-		*field.text = strings.TrimSpace(strings.ReplaceAll(strings.ToValidUTF8(*field.text, ""), "\x00", ""))
-		if len([]rune(*field.text)) > field.most {
+		var err error
+		if *field.text, err = kit.Text(*field.text, field.most); err != nil {
 			return p, badInput(fmt.Sprintf("The %s is too long, %d letters at most.", field.name, field.most))
 		}
 	}
@@ -144,7 +143,7 @@ func (a *app) save(ctx context.Context, p Project) (Project, error) {
 		p.Slug = kit.Slug(p.Title)
 	}
 	if p.Slug == "" {
-		p.Slug = strings.ToLower(rand.Text()[:10])
+		p.Slug = kit.ID()[:10]
 	}
 	if other, err := a.project(ctx, "slug", p.Slug); err == nil && other.ID != p.ID {
 		return p, badInput("Another project has this address, change it.")
@@ -153,7 +152,7 @@ func (a *app) save(ctx context.Context, p Project) (Project, error) {
 	}
 	p.UpdatedAt = time.Now().UnixMilli()
 	if p.ID == "" {
-		p.ID = strings.ToLower(rand.Text())
+		p.ID = kit.ID()
 		return p, a.projects.Insert(ctx, p)
 	}
 	_, err := a.projects.Exec(ctx, "UPDATE {t} SET slug = ?, title = ?, year = ?, summary = ?, body = ?, image = ?, link = ?, place = ?, public = ?, updated_at = ? WHERE id = ?",

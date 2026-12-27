@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#main">Go to the content</a>
 <header part="navigation"><a part="nav-logo" class="name" href="/">{{.Site}}</a>
-<nav part="nav-links">{{if .Owner}}<a href="/admin/work">Projects</a><a href="/admin/messages">Messages</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/#work">Work</a><a href="/#contact">Contact</a>{{end}}</nav></header>
+<nav part="nav-links">{{if .Owner}}<a href="/admin/work">Projects</a><a href="/admin/messages">Messages</a><a href="/admin/monitor">Errors</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/#work">Work</a><a href="/#contact">Contact</a>{{end}}</nav></header>
 <main id="main" tabindex="-1">{{end}}
 {{define "end"}}</main>
 </body>

@@ -36,6 +36,7 @@ require (
 	github.com/SORNISITH/contact-api v0.1.2
 	github.com/SORNISITH/db-table v0.3.0
 	github.com/SORNISITH/file-api v0.6.1
+	github.com/SORNISITH/kit v0.2.0
 	github.com/SORNISITH/mail-api v0.3.0
 	github.com/gin-gonic/gin v1.12.0
 	github.com/yuin/goldmark v1.8.8
@@ -123,3 +124,5 @@ replace github.com/SORNISITH/phone-api => ../phone-api
 replace github.com/SORNISITH/telegram-api => ../telegram-api
 
 replace github.com/SORNISITH/settings-api => ../settings-api
+
+replace github.com/SORNISITH/kit => ../kit

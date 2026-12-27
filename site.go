@@ -9,15 +9,14 @@ import (
 	"errors"
 	"fmt"
 	appkit "github.com/SORNISITH/app-kit"
+	"github.com/SORNISITH/kit"
 	"html/template"
 	"log/slog"
 	"net/http"
 	"net/url"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 
 	contactapi "github.com/SORNISITH/contact-api"
 	dbtable "github.com/SORNISITH/db-table"
@@ -38,7 +37,6 @@ var (
 	}).ParseFS(webFS, "web/*.html"))
 	// Raw HTML in a text is not shown.
 	markdown   = goldmark.New(goldmark.WithExtensions(extension.GFM))
-	dashes     = regexp.MustCompile(`-{2,}`)
 	errProject = errors.New("project not found")
 )
 
@@ -142,8 +140,8 @@ func (a *app) save(ctx context.Context, p Project) (Project, error) {
 	if p.Link != "" && !strings.HasPrefix(p.Link, "https://") && !strings.HasPrefix(p.Link, "http://") {
 		return p, badInput("The link starts with https://")
 	}
-	if p.Slug = slugify(p.Slug); p.Slug == "" {
-		p.Slug = slugify(p.Title)
+	if p.Slug = kit.Slug(p.Slug); p.Slug == "" {
+		p.Slug = kit.Slug(p.Title)
 	}
 	if p.Slug == "" {
 		p.Slug = strings.ToLower(rand.Text()[:10])
@@ -161,18 +159,6 @@ func (a *app) save(ctx context.Context, p Project) (Project, error) {
 	_, err := a.projects.Exec(ctx, "UPDATE {t} SET slug = ?, title = ?, year = ?, summary = ?, body = ?, image = ?, link = ?, place = ?, public = ?, updated_at = ? WHERE id = ?",
 		p.Slug, p.Title, p.Year, p.Summary, p.Body, p.Image, p.Link, p.Place, p.Public, p.UpdatedAt, p.ID)
 	return p, err
-}
-
-// slugify [Private]: makes a text ready for a link, Khmer letters stay.
-func slugify(text string) string {
-	text = strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsMark(r) || unicode.IsDigit(r) {
-			return unicode.ToLower(r)
-		}
-		return '-'
-	}, text)
-	letters := []rune(strings.Trim(dashes.ReplaceAllString(text, "-"), "-"))
-	return strings.Trim(string(letters[:min(len(letters), 100)]), "-")
 }
 
 // sized [Private]: returns the link of a smaller image from file-api.

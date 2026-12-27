@@ -46,6 +46,7 @@ make seed # in a second terminal: example projects
 | Command | Does |
 | --- | --- |
 | `make run` | starts everything |
+| `make dev` | like `make run`, and starts again after every change, also in the modules |
 | `make seed` | example projects, only in an empty site |
 | `make test` | checks the code |
 | `make stop` | stops everything, the data stays |
@@ -69,6 +70,7 @@ make seed # in a second terminal: example projects
 
 - Without the other modules next to this folder: `sed -i '/=> \.\.\//d' go.mod && go mod tidy`, then Go downloads the released versions.
 - `make backup` saves the database. The daily backup also saves the images, the newest 7 days stay.
+- Copy in another place: set `BACKUP_S3_*` and `BACKUP_PASSWORD` in `.env`. Read a copy: `openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_PASSWORD -in x.sql.gz.enc -out backups/x.sql.gz`, then `make restore`.
 - Images that no project uses are deleted after 30 days.
 - Messages are deleted after a year.
 - Other people can also make an account, it has no rights on the site.

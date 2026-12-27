@@ -33,8 +33,8 @@ replace github.com/SORNISITH/job-api => ../job-api
 replace github.com/SORNISITH/mail-api => ../mail-api
 
 require (
-	github.com/SORNISITH/app-kit v0.11.0
-	github.com/SORNISITH/auth-api v0.6.1
+	github.com/SORNISITH/app-kit v0.12.0
+	github.com/SORNISITH/auth-api v0.7.0
 	github.com/SORNISITH/contact-api v0.1.3
 	github.com/SORNISITH/db-table v0.5.0
 	github.com/SORNISITH/file-api v0.6.1
@@ -49,7 +49,7 @@ require (
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/SORNISITH/auth-perm v0.4.2 // indirect
 	github.com/SORNISITH/auth-perm-ui v0.3.3 // indirect
-	github.com/SORNISITH/auth-ui v0.4.5 // indirect
+	github.com/SORNISITH/auth-ui v0.5.0 // indirect
 	github.com/SORNISITH/backup-api v0.3.1 // indirect
 	github.com/SORNISITH/component-ui v0.1.0 // indirect
 	github.com/SORNISITH/db-connector v0.2.0 // indirect

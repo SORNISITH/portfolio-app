@@ -27,7 +27,7 @@ make seed # in a second terminal: example projects
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `APP_NAME` / `SITE_ABOUT` | your name / the big sentence on the first page | `My name` |
-| `TZ` | time of your country, for dates in emails and on invoices | `Asia/Phnom_Penh` |
+| `TZ` | time of your country, for dates in emails | `Asia/Phnom_Penh` |
 | `ADMIN_EMAILS` / `ADMIN_PASSWORD` | owner account, change it before the first start | `owner@example.com` / random |
 | `CONTACT_EMAIL` | gets the messages; without it they are only in the inbox | none |
 | `SITE_LANG` | language of the pages | `en` |

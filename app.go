@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -16,6 +17,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+//go:embed app.config
+var settingsFile []byte
+
 // app [Private]: the connected modules.
 type app struct {
 	*appkit.Kit
@@ -29,7 +33,7 @@ func newApp() (*app, error) {
 	a := &app{}
 	var err error
 	if a.Kit, err = appkit.New(appkit.Config{
-		Name: "My name", Welcome: "/admin/work", OnDelete: a.deleteUserData,
+		Name: "My name", Welcome: "/admin/work", OnDelete: a.deleteUserData, Settings: settingsFile,
 	}); err != nil {
 		return nil, err
 	}
@@ -50,7 +54,11 @@ func (a *app) connect(ctx context.Context) error {
 			a.Perms.Require("site", "manage")(c)
 		}
 	})
-	a.files = fileapi.New(fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true, Pages: webFS, Keep: appkit.EnvOr("SITE_CSS", "")})
+	files := fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true, Pages: webFS, Keep: appkit.EnvOr("SITE_CSS", "")}
+	if err := a.Settings.Read("file-api", &files, "MaxSize", "MaxFiles"); err != nil {
+		return err
+	}
+	a.files = fileapi.New(files)
 	if err := a.files.Init(); err != nil {
 		return err
 	}

@@ -2,36 +2,6 @@ module github.com/SORNISITH/portfolio-app
 
 go 1.27.5
 
-replace github.com/SORNISITH/auth-api => ../auth-api
-
-replace github.com/SORNISITH/auth-perm => ../auth-perm
-
-replace github.com/SORNISITH/auth-perm-ui => ../auth-perm-ui
-
-replace github.com/SORNISITH/monitor-api => ../monitor-api
-
-replace github.com/SORNISITH/auth-ui => ../auth-ui
-
-replace github.com/SORNISITH/backup-api => ../backup-api
-
-replace github.com/SORNISITH/contact-api => ../contact-api
-
-replace github.com/SORNISITH/db-connector => ../db-connector
-
-replace github.com/SORNISITH/db-table => ../db-table
-
-replace github.com/SORNISITH/error-ui => ../error-ui
-
-replace github.com/SORNISITH/file-api => ../file-api
-
-replace github.com/SORNISITH/file-ui => ../file-ui
-
-replace github.com/SORNISITH/guard-api => ../guard-api
-
-replace github.com/SORNISITH/job-api => ../job-api
-
-replace github.com/SORNISITH/mail-api => ../mail-api
-
 require (
 	github.com/SORNISITH/app-kit v0.13.2
 	github.com/SORNISITH/auth-api v0.7.0
@@ -121,15 +91,3 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
 )
-
-replace github.com/SORNISITH/app-kit => ../app-kit
-
-replace github.com/SORNISITH/phone-api => ../phone-api
-
-replace github.com/SORNISITH/telegram-api => ../telegram-api
-
-replace github.com/SORNISITH/settings-api => ../settings-api
-
-replace github.com/SORNISITH/kit => ../kit
-
-replace github.com/SORNISITH/dev-ui => ../dev-ui

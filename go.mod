@@ -3,7 +3,7 @@ module github.com/SORNISITH/portfolio-app
 go 1.27.5
 
 require (
-	github.com/SORNISITH/app-kit v0.14.0
+	github.com/SORNISITH/app-kit v0.15.0
 	github.com/SORNISITH/auth-api v0.7.1
 	github.com/SORNISITH/contact-api v0.1.3
 	github.com/SORNISITH/db-table v0.5.0
